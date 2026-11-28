@@ -1,0 +1,48 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Libro {
+private:
+    string titulo;
+    string autor;
+    bool disponible;
+
+public:
+    Libro(string t, string a) : titulo(t), autor(a), disponible(true) {}
+
+    void prestar() {
+        if (disponible == true) {
+            disponible = false;
+            cout << "Se presto: " << titulo << endl;
+        } else {
+            cout << titulo << " ya esta prestado" << endl;
+        }
+    }
+
+    void mostrarInfo() {
+        cout << "Titulo: " << titulo << endl;
+        cout << "Autor: " << autor << endl;
+        if (disponible)
+            cout << "Estado: Disponible" << endl;
+        else
+            cout << "Estado: Prestado" << endl;
+        cout << endl;
+    }
+};
+
+int main() {
+    Libro libro1("Cronica de una muerte anunciada", "Gabriel Garcia Marquez");
+    Libro libro2("Harry Potter y la piedra filosofal", "J.K. Rowling");
+
+    libro1.mostrarInfo();
+    libro2.mostrarInfo();
+
+    libro2.prestar();
+    libro2.prestar();
+
+    libro1.mostrarInfo();
+    libro2.mostrarInfo();
+
+    return 0;
+}
